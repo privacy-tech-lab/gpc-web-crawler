@@ -136,6 +136,7 @@ class GppModel:
                 self.decode(self.encodedString)
             except Exception as error:
                 print("error occured:", error)
+                return invalid
         obj = {}
         for i in range(len(Sections.SECTION_ORDER)):
             sectionName = Sections.SECTION_ORDER[i]
