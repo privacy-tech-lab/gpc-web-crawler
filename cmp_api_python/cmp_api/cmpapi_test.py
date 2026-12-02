@@ -4,11 +4,6 @@ sys.path.insert(0, str(os.path.dirname(os.path.abspath(__file__)))+'/fake_node_m
 from CmpApi import CmpApi 
 
 def decode(gppString, cmpApi):
-    if gppString is None or (isinstance(gppString, float) and gppString != gppString):
-        return None
-    if isinstance(gppString, str) and gppString.strip().lower() in ("", "null", "none"):
-        return None
-
     try:
         # print(gppString)
         cmpApi.setGppString(gppString)
@@ -23,6 +18,6 @@ def decode(gppString, cmpApi):
             obj['tcfcav1']['LastUpdated'] = str(obj['tcfcav1']['LastUpdated'])
         return obj #str(obj)
 
+
     except Exception as error:
         print("error-- ", error)
-        return "invalid"
