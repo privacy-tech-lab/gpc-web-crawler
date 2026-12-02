@@ -5,7 +5,7 @@ sys.path.insert(0, '../datatype')
 sys.path.insert(0, '../field') 
 import datetime
 
-from EncodableBoolean import  EncodableBoolean
+from EncodableBoolean import EncodableBoolean
 from EncodableDatetime import EncodableDatetime 
 from EncodableFlexibleBitfield import EncodableFlexibleBitfield
 from EncodableFixedBitfield import EncodableFixedBitfield
@@ -15,6 +15,7 @@ from AbstractEncodableSegmentedBitStringSection import AbstractEncodableSegmente
 from EncodableOptimizedFixedRange import EncodableOptimizedFixedRange
 from TcfCaV1Field import TcfCaV1Field
 from CompressedBase64UrlEncoder import CompressedBase64UrlEncoder
+
 class TcfCaV1(AbstractEncodableSegmentedBitStringSection):
     ID = 5
     VERSION = 2
@@ -34,119 +35,23 @@ class TcfCaV1(AbstractEncodableSegmentedBitStringSection):
         fields[str(TcfCaV1Field["VENDOR_LIST_VERSION"])] = EncodableFixedInteger(12, 0)
         fields[str(TcfCaV1Field["TCF_POLICY_VERSION"])] = EncodableFixedInteger(6, 1)
         fields[str(TcfCaV1Field["USE_NON_STANDARD_STACKS"])] = EncodableBoolean(False)
-        fields[str(TcfCaV1Field["SPECIAL_FEATURE_EXPRESS_CONSENT"])] = EncodableFixedBitfield([False, False, False, False, False, False, False, False, False, False, False, False])
-        fields[str(TcfCaV1Field["PURPOSES_EXPRESS_CONSENT"])] = EncodableFixedBitfield([
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-        ])
-        fields[str(TcfCaV1Field["PURPOSES_IMPLIED_CONSENT"])] = EncodableFixedBitfield([
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-        ])
+        fields[str(TcfCaV1Field["SPECIAL_FEATURE_EXPRESS_CONSENT"])] = EncodableFixedBitfield([False] * 12)
+        fields[str(TcfCaV1Field["PURPOSES_EXPRESS_CONSENT"])] = EncodableFixedBitfield([False] * 24)
+        fields[str(TcfCaV1Field["PURPOSES_IMPLIED_CONSENT"])] = EncodableFixedBitfield([False] * 24)
         fields[str(TcfCaV1Field["VENDOR_EXPRESS_CONSENT"])] = EncodableOptimizedFixedRange([])
         fields[str(TcfCaV1Field["VENDOR_IMPLIED_CONSENT"])] = EncodableOptimizedFixedRange([])
         # // publisher purposes segment
         fields[str(TcfCaV1Field["SEGMENT_TYPE"])] = EncodableFixedInteger(3, 3)
-        fields[str(TcfCaV1Field["PUB_PURPOSES_EXPRESS_CONSENT"])] = EncodableFixedBitfield([
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-        ])
-        fields[str(TcfCaV1Field["PUB_PURPOSES_IMPLIED_CONSENT"])] = EncodableFixedBitfield([
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-        ])
+        fields[str(TcfCaV1Field["PUB_PURPOSES_EXPRESS_CONSENT"])] = EncodableFixedBitfield([False] * 24)
+        fields[str(TcfCaV1Field["PUB_PURPOSES_IMPLIED_CONSENT"])] = EncodableFixedBitfield([False] * 24)
         numCustomPurposes = EncodableFixedInteger(6, 0)
-        fields[str(TcfCaV1Field["NUM_CUSTOM_PURPOSES"])]= numCustomPurposes
-        fields[str(TcfCaV1Field["CUSTOM_PURPOSES_EXPRESS_CONSENT"])] = EncodableFlexibleBitfield( numCustomPurposes.getValue(), [])
-        fields[str(TcfCaV1Field["CUSTOM_PURPOSES_IMPLIED_CONSENT"])] = EncodableFlexibleBitfield( numCustomPurposes.getValue(), [])
+        fields[str(TcfCaV1Field["NUM_CUSTOM_PURPOSES"])] = numCustomPurposes
+        fields[str(TcfCaV1Field["CUSTOM_PURPOSES_EXPRESS_CONSENT"])] = EncodableFlexibleBitfield(numCustomPurposes.getValue(), [])
+        fields[str(TcfCaV1Field["CUSTOM_PURPOSES_IMPLIED_CONSENT"])] = EncodableFlexibleBitfield(numCustomPurposes.getValue(), [])
+        # // disclosed vendors segment
+        fields[str(TcfCaV1Field["DISCLOSED_VENDORS_SEGMENT_TYPE"])] = EncodableFixedInteger(3, 1)
+        fields[str(TcfCaV1Field["DISCLOSED_VENDORS"])] = EncodableOptimizedFixedRange([])
+
         coreSegment = [
             str(TcfCaV1Field["VERSION"]),
             str(TcfCaV1Field["CREATED"]),
@@ -172,27 +77,27 @@ class TcfCaV1(AbstractEncodableSegmentedBitStringSection):
             str(TcfCaV1Field["CUSTOM_PURPOSES_EXPRESS_CONSENT"]),
             str(TcfCaV1Field["CUSTOM_PURPOSES_IMPLIED_CONSENT"]),
         ]
-        segments = [coreSegment, publisherPurposesSegment]
+        disclosedVendorsSegment = [
+            str(TcfCaV1Field["DISCLOSED_VENDORS_SEGMENT_TYPE"]),
+            str(TcfCaV1Field["DISCLOSED_VENDORS"]),
+        ]
+        segments = [coreSegment, publisherPurposesSegment, disclosedVendorsSegment]
         super().__init__(fields, segments)
-        # super(fields, segments)
-        if (encodedString and len(encodedString) > 0) :
+        if (encodedString and len(encodedString) > 0):
             self.decode(encodedString)
-        
+
     def decode(self, encodedSection):
         encodedSegments = encodedSection.split(".")
-        segmentBitStrings = [None, None]
+        segmentBitStrings = [None, None, None]
         for i in range(len(encodedSegments)):
             segmentBitString = self.base64UrlEncoder.decode(encodedSegments[i])
             match segmentBitString[0:3]:
-
                 case "000":
                     segmentBitStrings[0] = segmentBitString
+                case "001":
+                    segmentBitStrings[2] = segmentBitString
                 case "011":
                     segmentBitStrings[1] = segmentBitString
                 case _:
                     raise Exception("Unable to decode segment '" + encodedSegments[i] + "'")
         self.decodeSegmentsFromBitStrings(segmentBitStrings)
-
-
-            
-# print(TcfCaV1('BPxoFsAPxoFsAPoABABGCyCAAAAAAAAAAAAAAAAA.YAAAAAAAAAA').fields)
