@@ -25,7 +25,7 @@
   "homepage": "https://github.com/privacy-tech-lab/gpc-optmeowt#readme",
   "dependencies": {
     "@popperjs/core": "^2.10.0",
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "ajv": "^8.18.0",
     "animate.css": "^4.1.1",
     "axios": "^1.22.0",
@@ -38,10 +38,10 @@
     "mustache": "^4.2.0",
     "psl": "^1.8.0",
     "tippy.js": "^6.3.1",
-    "uikit": "3.25.31"
+    "uikit": "3.25.33"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
+    "@babel/core": "^8.1.7",
     "@babel/preset-env": "^8.1.5",
     "babel-loader": "^10.1.1",
     "concurrently": "^10.1.0",
@@ -56,8 +56,8 @@
     "terser-webpack-plugin": "^5.6.1",
     "wait-on": "^9.5.1",
     "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1",
     "workbox-webpack-plugin": "^7.4.1"
   },
   "overrides": {
