@@ -7,7 +7,7 @@
     "idb": "^8.0.4",
     "prompt-sync": "^4.2.0",
     "psl": "^1.15.0",
-    "selenium-webdriver": "^4.54.0"
+    "selenium-webdriver": "^4.55.0"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
