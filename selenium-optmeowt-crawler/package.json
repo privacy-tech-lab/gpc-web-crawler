@@ -1,9 +1,9 @@
 {
   "dependencies": {
-    "chromedriver": "^159.0.2",
+    "chromedriver": "^159.0.3",
     "csv-parse": "^7.0.3",
     "geckodriver": "^8.0.0",
-    "get-uri": "^8.0.2",
+    "get-uri": "^8.0.3",
     "idb": "^8.0.4",
     "prompt-sync": "^4.2.0",
     "psl": "^1.15.0",
